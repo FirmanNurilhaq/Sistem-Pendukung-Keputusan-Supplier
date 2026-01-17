@@ -25,4 +25,33 @@
 
     <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
         <table class="w-full text-left">
-            <thead class="bg-gray-50 border-b border-
+            <thead class="bg-gray-50 border-b border-gray-200">
+                <tr>
+                    <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Nama Supplier</th>
+                    <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">Aksi</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                <?php if (empty($suppliers)): ?>
+                    <tr>
+                        <td colspan="2" class="px-6 py-8 text-center text-gray-400">Belum ada data supplier.</td>
+                    </tr>
+                <?php else: ?>
+                    <?php foreach ($suppliers as $s): ?>
+                        <tr class="group hover:bg-gray-50 transition">
+                            <td class="px-6 py-3 text-gray-700 font-medium"><?= $s['nama_supplier'] ?></td>
+                            <td class="px-6 py-3 text-right">
+                                <a href="<?= base_url('supplier/delete/' . $s['id_suppliers']) ?>"
+                                    onclick="return confirm('Yakin hapus toko ini? Data penilaian akan hilang.')"
+                                    class="text-red-400 hover:text-red-600 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-md text-xs font-medium transition inline-flex items-center gap-1">
+                                    <i class="ph ph-trash"></i> Hapus
+                                </a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<?= $this->endSection() ?>
