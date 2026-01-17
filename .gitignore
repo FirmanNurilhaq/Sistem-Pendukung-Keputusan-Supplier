@@ -1,0 +1,8 @@
+.env
+
+writable/*
+!writable/.htaccess
+!writable/index.html
+
+/vendor/
+/node_modules/
